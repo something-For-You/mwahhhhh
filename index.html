@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Everything 💖</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Comfortaa:wght@400;700&display=swap');
+
+        /* Custom Styles for Cuteness and Animations */
+        :root {
+            --color-primary: #a855f7; /* Violet/Deep Purple */
+            --color-secondary: #f472b6; /* Warm Pink */
+            --color-background: #fff0f5; /* Blush Pink */
+            --color-accent: #f87171; /* Rose Red */
+            --font-display: 'Pacifico', cursive;
+            --font-body: 'Comfortaa', cursive; /* Cute, rounded font */
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-background);
+            /* CRITICAL: Ensure no horizontal scroll */
+            overflow-x: hidden; 
+            transition: background-color 0.5s;
+        }
+
+        .main-container {
+            /* Subtle parallax/float effect on the whole card */
+            animation: subtle-float 12s ease-in-out infinite;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            color: var(--color-primary);
+            text-shadow: 4px 4px 8px rgba(168, 85, 247, 0.3);
+        }
+
+        /* ------------------ Animations ------------------ */
+
+        /* Subtle Container Float */
+        @keyframes subtle-float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(-0.5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* Floating Intro Text */
+        @keyframes floating {
+            0% { transform: translate(0, 0px) rotate(-1deg); opacity: 0.9; }
+            50% { transform: translate(5px, -8px) rotate(1deg); opacity: 1; }
+            100% { transform: translate(0, 0px) rotate(-1deg); opacity: 0.9; }
+        }
+
+        .float {
+            animation: floating 8s ease-in-out infinite;
+        }
+
+        /* Shimmer Effect for Beautiful Section */
+        @keyframes shimmer {
+            0% { background-position: -300% 0; }
+            100% { background-position: 300% 0; }
+        }
+
+        .shimmer-text {
+            background: linear-gradient(90deg, #fce7f3 0%, #d8b4fe 30%, #f472b6 50%, #d8b4fe 70%, #fce7f3 100%);
+            background-size: 300% auto;
+            color: #fff;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 8s linear infinite;
+        }
+
+        /* Monitor and Energy specific styles */
+        #monitorCanvas {
+            border: 6px solid var(--color-primary);
+            border-radius: 2rem;
+            box-shadow: 0 15px 30px rgba(168, 85, 247, 0.4);
+            background: #ffffff; 
+            touch-action: none;
+            cursor: default;
+        }
+        
+        /* ENERGY METER STYLES (Canvas used to draw the heart shape) */
+        #energyCanvas {
+            border: none; 
+            box-shadow: none;
+            background: transparent;
+            touch-action: none;
+            cursor: default;
+        }
+
+        /* Button Hover Effect */
+        .cute-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(244, 114, 182, 0.4);
+            font-weight: 700;
+        }
+        .cute-button:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 15px 25px rgba(244, 114, 182, 0.7);
+        }
+        
+        /* Pulse effect for 100% charge */
+        .heart-pulse {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0px rgba(255, 105, 180, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 105, 180, 0); }
+            100% { box-shadow: 0 0 0 0px rgba(255, 105, 180, 0); }
+        }
+
+        /* Confetti Styles */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            opacity: 0;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotateZ(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotateZ(720deg); opacity: 0; }
+        }
+        
+        /* RESPONSIVENESS CORE: Aggressive padding reduction on mobile */
+        .main-card {
+            padding: 1rem; /* Base padding for mobile (p-4) */
+        }
+        @media (min-width: 640px) { /* sm breakpoint and up */
+            .main-card {
+                padding: 2.5rem; /* Increased padding for desktop (p-10) */
+            }
+        }
+    </style>
+</head>
+<!-- Use minimal horizontal padding on the body, relying on the max-width container -->
+<body class="min-h-screen p-2 sm:p-4"> 
+
+    <!-- Confetti Container -->
+    <div id="confetti-container" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- Main Card Container: Max-width ensures it doesn't span the whole screen, centered -->
+    <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl shadow-purple-300 z-10 relative main-container main-card">
+
+        <!-- 1. CUTE INTRO SECTION -->
+        <section id="intro" class="text-center py-8 sm:py-12 bg-gradient-to-br from-pink-200 to-purple-200 rounded-[2.5rem] mb-6 sm:mb-10 shadow-3xl shadow-purple-400/50 px-4">
+            <h1 class="text-4xl sm:text-7xl section-title mb-3 float text-white drop-shadow-lg">
+                Hellooo Myyy Cutee Little Bachchaa ♡
+            </h1>
+            <p class="text-xl sm:text-2xl text-purple-800 font-extrabold mb-5">
+                This is for you because you are special and you deserve to be treated like one and when I'm alive you always will my love ♡ made this for you with all my heart and feeling baby ♡ Hope you will love it ♡ 
+            </p>
+            <div class="flex justify-center space-x-6">
+                <span class="text-4xl sm:text-5xl animate-spin-slow text-purple-600" style="animation-delay: 0s;">♥</span>
+                <span class="text-4xl sm:text-5xl animate-bounce text-pink-600" style="animation-delay: 0.5s;">❤</span>
+                <span class="text-4xl sm:text-5xl animate-spin-slow text-red-500" style="animation-delay: 1s;">🌹</span>
+            </div>
+        </section>
+
+        <!-- 2. HEARTBEAT MONITOR (Stress/Calm Status) -->
+        <section id="monitor" class="py-6 sm:py-10 text-center bg-red-100 rounded-3xl mt-6 sm:mt-10 shadow-inner border-4 border-dashed border-red-300 px-4">
+            <!-- NEW MESSAGE ADDED HERE -->
+            <p class="text-xl text-red-600 font-extrabold mb-5 max-w-xl mx-auto">
+                I know you are doing you all baby despite all the stress, anxiety and not enough rest too with red eye flights you are doing your best ❤ I want you to know that I'm proud of you my love and I saw each and everything you do and tu merko bahut proud feel krati hai bachcha ❤ I'm so proud to call you my wife ❤
+            </p>
+            <!-- END NEW MESSAGE -->
+
+            <h2 class="text-3xl sm:text-4xl section-title mb-3 text-red-700">
+                My Heart's Status without you baby jldi calm kr babyyyy hehe 💖💖
+            </h2>
+            <p id="monitor-status-text" class="text-base sm:text-lg text-gray-700 mb-5 max-w-xl mx-auto font-semibold">
+                <!-- Status text updated dynamically by JS -->
+            </p>
+
+            <div class="flex flex-col items-center space-y-4 sm:space-y-6">
+                <!-- Canvas is set to w-full for fluid resizing -->
+                <canvas id="monitorCanvas" width="400" height="150" class="w-full max-w-lg"></canvas>
+                <button id="calm-button" class="cute-button px-6 py-3 sm:px-8 sm:py-4 bg-green-500 text-white font-extrabold rounded-full shadow-lg hover:bg-green-600 transition duration-300 text-lg sm:text-xl">
+                    Calm Me Down My Love(Thinking of You) 😊
+                </button>
+            </div>
+        </section>
+        
+        <!-- 3. POSITIVE ENERGY METER (Cute Heart Battery Restored) -->
+        <section id="energy-meter" class="py-6 sm:py-10 text-center bg-yellow-50 rounded-3xl mt-6 sm:mt-10 shadow-inner border-4 border-dashed border-yellow-300 px-4">
+            <h2 class="text-3xl sm:text-4xl section-title mb-3 text-pink-700">
+                My Daily Love Battery 💖
+            </h2>
+            <p id="energy-status-text" class="text-base sm:text-lg text-gray-700 mb-5 max-w-xl mx-auto font-semibold">
+                <!-- Status text updated dynamically by JS -->
+            </p>
+
+            <div class="flex flex-col items-center space-y-4 sm:space-y-6">
+                <!-- Canvas for drawing the HEART shape -->
+                <div id="energy-canvas-wrapper" class="rounded-3xl p-2" >
+                    <canvas id="energyCanvas" width="300" height="200" class="w-full max-w-xs"></canvas>
+                </div>
+                <button id="charge-button" class="cute-button px-6 py-3 sm:px-8 sm:py-4 bg-pink-500 text-white font-extrabold rounded-full shadow-lg hover:bg-pink-600 transition duration-300 text-lg sm:text-xl">
+                    Send Immediate Love Baby Jldi se hehe 💌
+                </button>
+            </div>
+        </section>
+
+
+        <!-- 4. TIME ZONES OF LOVE (Rebuilt for absolute mobile safety) -->
+        <section id="time-zones" class="py-6 sm:py-10">
+            <div class="p-4 sm:p-6 bg-purple-100 rounded-3xl shadow-xl border-4 border-solid border-purple-300">
+                <h3 class="text-3xl font-bold mb-4 text-purple-700 section-title">I See Everything Baby 💖</h3>
+                <p class="text-base sm:text-lg text-gray-700 leading-relaxed mb-4">
+                    Your life runs on schedules no one else understands, and I want you to know I see that baby chahe your family says anything to you chahe koi bole always rememeber baby that I see you and understands everything you do bachcha 💖 you work so hard love and you also deserve to get things for yourself baby when the salary comes please something for yourself merko bahut acha lgta h when u do baby 💖
+                </p>
+                <!-- KEY FIX: Ensuring list items are vertically stacked and padding is contained -->
+                <ul class="list-none space-y-3 text-base sm:text-lg text-gray-700">
+                    <li class="flex flex-col items-start p-3 bg-purple-50 rounded-lg hover:bg-purple-100 transition">
+                        <div class="flex items-center mb-1">
+                            <span class="text-xl sm:text-2xl mr-3">💖</span> 
+                            <strong class="text-purple-800">Midnight</strong>
+                        </div>
+                        <p class="ml-8 text-gray-600">Even if the whole world is asleep you wake and get ready when the timing of the flight is midnight baby sbke bas ka nhi hota and na koi kr payga baby not even me baby, you are so strong loveeee and yess i mean everything i say baby 💖</p>
+                    </li>
+                    <li class="flex flex-col items-start p-3 bg-purple-50 rounded-lg hover:bg-purple-100 transition">
+                        <div class="flex items-center mb-1">
+                            <span class="text-xl sm:text-2xl mr-3">🕰️</span> 
+                            <strong class="text-purple-800">Timings</strong>
+                        </div>
+                        <p class="ml-8 text-gray-600">You do 4 sectors sometimes a 3 day pattern with minimum rest mazak hai kyaa today too love you didn't get proper rest and still you have to operate a sector my lil baby i wish i could take away all your pain and sadness from your life babyyyy and i will 💖 I'll do my everything to make you feel special 💖 loved 💖 cared 💖 heard 💖 everything 💖/p>
+                    </li>
+                
+                    <li class="flex flex-col items-start p-3 bg-purple-50 rounded-lg hover:bg-purple-100 transition">
+                        <div class="flex items-center mb-1">
+                            <span class="text-xl sm:text-2xl mr-3">🏡</span> 
+                            <strong class="text-purple-800">Home</strong>
+                        </div>
+                        <p class="ml-8 text-gray-600">For everyone your home will be in Pune but i know it's Delhi hehe 💖 each time you come baby my heart becomes so light kitna acha lgta hai i cant even tell u loveee 💖 i feel so safe when you are with me and i want take care of you with every love and care i have 💖</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 5. LOVE & APPRECIATION SECTIONS -->
+        <section id="love-sections" class="py-6 sm:py-10 space-y-6 sm:space-y-10">
+
+            <!-- Section: Special -->
+            <div class="p-4 sm:p-8 bg-pink-100 rounded-3xl shadow-2xl shadow-pink-300/50 transform hover:scale-[1.01] transition duration-300">
+                <h3 class="text-2xl sm:text-3xl font-bold mb-4 text-pink-700 section-title">You Are So Special ✨</h3>
+                <p class="text-base sm:text-lg text-gray-800 leading-relaxed">
+                    You are special and always will be my princesss 💖 aese hi kya koi kisi ka flight track krta hai kya even if its in a midnight koi nhi krta but i do puch kyu love because i lovee youu more than anything babyyyyy because you are special babyyyy you always will be baby 💖 
+                </p>
+            </div>
+
+            <!-- Section: Beautiful (Shimmering) -->
+            <div class="p-4 sm:p-8 bg-purple-100 rounded-3xl shadow-2xl shadow-purple-300/50 text-center transform hover:scale-[1.01] transition duration-300">
+                <h3 class="text-4xl sm:text-5xl font-extrabold mb-4 shimmer-text leading-tight">
+                    You Are The Most Beautiful Human I've Ever Seen 💖
+                </h3>
+                <p class="text-base sm:text-lg text-gray-800 leading-relaxed max-w-2xl mx-auto">
+                    Your beauty isn't just the perfect eyeliner ya kuch baby it's the kindness in your eyes when you talk about your day 💖 the tired but happy smile after tiring sectors 💖 and the pure gentle heart that adores me aur kya chaiye mujhe baby 💖 you are the most perttiest cutest Beautiful person in the whole world babyyyyy 💖
+                </p>
+            </div>
+
+            <!-- Section: Cute -->
+            <div class="p-4 sm:p-8 bg-blue-100 rounded-3xl shadow-2xl shadow-blue-300/50 transform hover:scale-[1.01] transition duration-300">
+                <h3 class="text-2xl sm:text-3xl font-bold mb-4 text-blue-700 section-title">The Little Things That Make You Cute 🥺</h3>
+                <ul class="list-none space-y-3 text-base sm:text-lg text-gray-700">
+                    <li class="flex items-start p-3 bg-white rounded-xl shadow-inner hover:bg-blue-50 transition"><span class="text-2xl mr-3 mt-1">☕</span> The way your eyes light up when you are happy baby 💖</li>
+                    <li class="flex items-start p-3 bg-white rounded-xl shadow-inner hover:bg-blue-50 transition"><span class="text-2xl mr-3 mt-1">😴</span> That dance of yours hehe merko bhi sikhana baby i am trying to perfect it hota hi nhi i guess i can't beat my master to it hehe 💖 </li>
+                    <li class="flex items-start p-3 bg-white rounded-xl shadow-inner hover:bg-blue-50 transition"><span class="text-2xl mr-3 mt-1">🎧</span> Jb tu gun gunati hai baby i didn't tell u this much but merko bahut pasand h when u sing acha lgta h 💖</li>
+                    <li class="flex items-start p-3 bg-white rounded-xl shadow-inner hover:bg-blue-50 transition"><span class="text-2xl mr-3 mt-1">💕</span> The way you make me feel the most happiest i have ever been 💖</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- 5.5. CUSTOM MESSAGE: I WANT YOU TO READ THIS BABY (Fluid Padding and Text Justification) -->
+        <section id="custom-message" class="py-6 sm:py-10">
+            <div class="p-4 sm:p-8 bg-pink-50 rounded-3xl shadow-2xl shadow-pink-200/50 border-4 border-double border-pink-400">
+                <h3 class="text-3xl font-bold mb-4 text-red-500 section-title text-center">I Want You To Read This, Baby 🌹</h3>
+                <!-- CRITICAL FIX: text-base and leading-relaxed ensure readability on small screens -->
+                <p class="text-base sm:text-lg text-gray-800 leading-relaxed text-justify">
+                    I know you feel guilty about being away baby that ki tere vajah we are not together u told me this once aesa nhi h love 💖 I need you to know that earning a good money at this age and mastering a high pressure job is one of the most attractive things about you baby 💖 There is no version of our life my love where I don't fully support you period hehe 💖 Your happiness is our greatest asset baby if you are happy i am happy 💖 Please never let the distance make you feel sad my love it just a matter of thoda sa time hai ki nhi my love 💖 Every single flight you take, every new city you land in, every challenging moment you overcome only makes me love and respect you more bachcha 💖 and you are never alone in anything in life babyyyy mere hote hue you cant be hehe 💖 we'll overcome everything togther hai ki nhi 💖 You are not just my girlfriend baby you are my pyara sa kuchu puchu 💖
+                </p>
+            </div>
+        </section>
+
+
+        <!-- 6. STRESS-BUSTER HUGS -->
+        <section id="stress-busters" class="py-6 sm:py-10">
+            <div class="p-4 sm:p-8 bg-red-100 rounded-3xl shadow-2xl shadow-red-300/50">
+                <h3 class="text-2xl sm:text-3xl font-bold mb-4 text-red-700 section-title">Self Care 🤗</h3>
+                <p class="text-base sm:text-lg text-gray-700 leading-relaxed mb-4">
+                    When the world feels heavy, please remember these my love 💖
+                </p>
+                <!-- Grid now uses grid-cols-1 by default for full stacking on mobile -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 text-center">
+                    <div class="p-4 bg-white rounded-xl shadow-lg transition hover:scale-[1.05] duration-300 border-2 border-red-200">
+                        <span class="text-4xl block mb-2">🛀</span>
+                        <p class="font-bold text-gray-800">A Long Soak</p>
+                        <p class="text-sm text-gray-500">You deserve time off the work and everything that makes you feel not good bachcha 💖</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-xl shadow-lg transition hover:scale-[1.05] duration-300 border-2 border-red-200">
+                        <span class="text-4xl block mb-2">🛌</span>
+                        <p class="font-bold text-gray-800">Uninterrupted Sleep</p>
+                        <p class="text-sm text-gray-500">The most important layover activity hehe 💖 mast milke soyenge baby (i'll wake up bich mein and will make a cutie thing for u to surprise u hehe 💖)</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-xl shadow-lg transition hover:scale-[1.05] duration-300 border-2 border-red-200">
+                        <span class="text-4xl block mb-2">🍜</span>
+                        <p class="font-bold text-gray-800">Favorite Food</p>
+                        <p class="text-sm text-gray-500">Babyyyy ramenn khayengee mast with delhi crime and our favourite activity games and talking to each other 💖</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 7. FINAL LOVE LETTER -->
+        <section id="letter" class="py-6 sm:py-10">
+            <h2 class="text-3xl sm:text-4xl section-title text-center mb-6 text-pink-600">
+                A Letter Sealed with a Kiss 💋
+            </h2>
+            <div class="bg-white p-4 sm:p-10 rounded-2xl border-4 border-double border-red-400 shadow-2xl transition duration-500 hover:shadow-red-400/50">
+                <p class="text-base sm:text-lg text-gray-800 font-serif leading-loose">
+My little one 💖 I hope you are doing well my bachcha I made this for you 💖 i see you doing your all bachcha and you also deserve to feel home loved cared special so here am i hehe 💖 i want you to know you are my greatest strength baby tu sab hai meraaa i know distance hurts we crave each others touch baby but the distance is something which will get closer and closer soon my love and soon we'll be together 💖 I know i act jealous sometimes baby its just i love you so much idc about anyone else you are mineee to talk dance do harkate with do everything with 💖 i want all of youuu each and every part of you sb kuch other poeple may be your friends your family but i want you all to myself i may sound selfish but when it comes to you i wil be because you are mineeee for lifeee and i dont care about anything elseeeeeeee 💖💖💖💖💖i loveee youuu my looveeeee 💖 i loveee youuu with each breathe i takeee 💖 i loveee youuu with each heartbeat 💖 i loveee youuu with everything i got 💖 i hope you loved this babyyyyyy 💖 you are on your way to pune and while you are reading this i'll be tracking your flight baby and will be waiting for your messages 💖 even if it is a small thing msg mee merko bahut pasand i dont get irritated ya kuch and you are the person i want get more and more clingy with so dabake mssg kr merkooo when u are sleeping wehn you are about to eat ya when you finished eating ya when you are thinking of mee tell me everything i loveee it my loveeee 💖 you never annoy meee 💖 you are deserving of loveeee 💖 you are deserving of care 💖 you are deserving of everything 💖 merko btana kaisa lgaaa babyyyyy 💖 i miss u so muchhhh and yaad rakhna you are more than enough and we'll overcome everything togther my love 💖
+
+Your Home-Base Admirer ❤️
+                </p>
+            </div>
+            <p class="text-center mt-5 text-red-500 text-2xl sm:text-3xl font-semibold animate-pulse drop-shadow-md">
+                I love youuuu my bachchaaaa 💖💖💖💖 Mwahhhhhhh💖
+            </p>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- INITIALIZE ALL COMPONENTS ---
+            // Call resizing functions immediately to set the initial size correctly
+            resizeMonitorCanvas();
+            resizeEnergyCanvas();
+            setMonitorState('stressed'); 
+            
+            // Initialize Energy Meter (The Love Heart)
+            startEnergyDepletion();
+        });
+
+        // ------------------ Confetti Effect ------------------
+
+        function createConfetti() {
+            const container = document.getElementById('confetti-container');
+            if (!container) return; 
+
+            for (let i = 0; i < 50; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.left = `${Math.random() * 100}vw`;
+                const colors = ['#f472b6', '#a855f7', '#fce7f3', '#fef3c7'];
+                c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                c.style.width = `${Math.random() * 6 + 4}px`;
+                c.style.height = c.style.width;
+                c.style.animationDelay = `${Math.random() * 6}s`;
+                c.style.animationDuration = `${Math.random() * 4 + 4}s`;
+                container.appendChild(c);
+            }
+        }
+        createConfetti();
+
+
+        // ------------------ HEARTBEAT MONITOR LOGIC ------------------
+
+        const monitorCanvas = document.getElementById('monitorCanvas');
+        const mtx = monitorCanvas.getContext('2d');
+        const calmButton = document.getElementById('calm-button');
+        const monitorStatusText = document.getElementById('monitor-status-text');
+
+        let monitorState = 'stressed'; 
+        let monitorAnimationInterval;
+        let beatPhase = 0; 
+
+        function drawHeartbeat() {
+            if (!monitorCanvas || !mtx) return;
+
+            const baselineY = monitorCanvas.height / 2;
+            
+            mtx.clearRect(0, 0, monitorCanvas.width, monitorCanvas.height);
+
+            mtx.strokeStyle = monitorState === 'calm' ? '#10b981' : '#f87171';
+            mtx.lineWidth = 4;
+            mtx.lineJoin = 'round';
+            mtx.beginPath();
+            
+            mtx.moveTo(0, baselineY);
+
+            const segmentCount = 100;
+            const segmentWidth = monitorCanvas.width / segmentCount;
+            const frequency = monitorState === 'calm' ? 0.05 : 0.15; 
+            const amplitude = monitorState === 'calm' ? 10 : 35; 
+            const phaseShift = beatPhase; 
+
+            for (let i = 0; i < segmentCount; i++) {
+                const x = i * segmentWidth;
+                let y = baselineY;
+
+                y += amplitude * Math.sin((x * frequency) + phaseShift);
+
+                if (monitorState === 'stressed') {
+                    const cycleLength = 25; 
+                    const cycleStart = Math.floor(i / cycleLength) * cycleLength;
+                    const posInCycle = i - cycleStart;
+                    
+                    if (posInCycle === 5) {
+                        y += 10;
+                    } else if (posInCycle === 8) {
+                        y -= 50; 
+                    } else if (posInCycle === 11) {
+                        y += 20; 
+                    }
+                }
+                
+                mtx.lineTo(x, y);
+            }
+            
+            mtx.stroke();
+
+            beatPhase += monitorState === 'calm' ? 0.05 : 0.2; 
+        }
+
+        function setMonitorState(state) {
+            monitorState = state;
+            clearInterval(monitorAnimationInterval);
+            if (state === 'calm') {
+                monitorStatusText.innerHTML = "My heart is <strong>CALM</strong> and steady, secured by your love. 😊";
+                monitorAnimationInterval = setInterval(drawHeartbeat, 1000 / 40); 
+            } else {
+                monitorStatusText.innerHTML = "My heart is <strong>STRESSED</strong> and erratic when you're far away! 😟";
+                monitorAnimationInterval = setInterval(drawHeartbeat, 1000 / 60); 
+            }
+            drawHeartbeat(); 
+        }
+
+        function resizeMonitorCanvas() {
+            const containerWidth = monitorCanvas.parentElement.clientWidth;
+            // Set canvas width to the container width, constrained by max-w-lg in Tailwind
+            monitorCanvas.width = containerWidth;
+            monitorCanvas.height = 150; 
+            setMonitorState(monitorState);
+        }
+
+        // Event Listeners for Monitor
+        calmButton.addEventListener('click', () => setMonitorState('calm'));
+        
+        // ------------------ POSITIVE ENERGY METER (HEART BATTERY) LOGIC ------------------
+
+        const energyCanvas = document.getElementById('energyCanvas');
+        const etx = energyCanvas.getContext('2d');
+        const chargeButton = document.getElementById('charge-button');
+        const energyStatusText = document.getElementById('energy-status-text');
+        const energyWrapper = document.getElementById('energy-canvas-wrapper');
+
+
+        let energyLevel = 85; // Start at a mid-level
+        const MIN_ENERGY_LEVEL = 20; // Never goes below 20%
+
+        // Calculate DECAY_RATE for roughly 10% per minute visually
+        const DECAY_RATE = 10 / 3600; 
+        const RECHARGE_AMOUNT = 30; // Amount added on click
+        let energyAnimationInterval;
+
+        // Function to draw the HEART path
+        function drawHeartPath(ctx, x, y, width, height) {
+            const k = 1.15; // Constant to make the heart slightly wider
+            const topPoint = { x: x, y: y - height / 2.5 };
+            const cp1 = { x: x + width / k, y: y - height / 2 };
+            const cp2 = { x: x + width / 2, y: y + height / 5 };
+            const bottomPoint = { x: x, y: y + height / 2 };
+            const cp3 = { x: x - width / 2, y: y + height / 5 };
+            const cp4 = { x: x - width / k, y: y - height / 2 };
+
+            ctx.beginPath();
+            ctx.moveTo(topPoint.x, topPoint.y);
+            // Right curve
+            ctx.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, bottomPoint.x, bottomPoint.y);
+            // Left curve
+            ctx.bezierCurveTo(cp3.x, cp3.y, cp4.x, cp4.y, topPoint.x, topPoint.y);
+            ctx.closePath();
+        }
+
+        function drawEnergyMeter() {
+            if (!energyCanvas || !etx) return;
+
+            const W = energyCanvas.width;
+            const H = energyCanvas.height;
+            const R = H * 0.4; // Radius of the heart
+            const X = W / 2;
+            const Y = H / 2 + 10; // Shift down slightly
+
+            etx.clearRect(0, 0, W, H);
+            
+            // 1. Draw Heart Outline
+            etx.save();
+            drawHeartPath(etx, X, Y, R, R * 1.5);
+            etx.strokeStyle = '#f472b6'; // Warm Pink Outline
+            etx.lineWidth = 5;
+            etx.stroke();
+            
+            // 2. Draw Love Fill (The charged part)
+            etx.clip(); // Clip everything drawn next to the heart shape
+
+            // Calculate the fill height (from bottom of the heart upwards)
+            const fillHeightRatio = energyLevel / 100;
+            const fillYStart = Y + R * 0.75; // Approx bottom of heart
+            const fillHeightMax = R * 1.5 + 20; // Total height of the drawn shape + margin
+            const currentFillY = fillYStart - fillHeightMax * fillHeightRatio;
+            
+            // Create a vibrant gradient for the love charge (Vertical)
+            const gradient = etx.createLinearGradient(0, currentFillY, 0, H);
+            gradient.addColorStop(0, '#f87171'); // Top (Rose Red)
+            gradient.addColorStop(1, '#f472b6'); // Bottom (Warm Pink)
+
+            etx.fillStyle = gradient;
+            // Draw a large rectangle to fill the clipped area
+            etx.fillRect(0, currentFillY, W, H);
+
+            etx.restore(); // Restore clip region
+
+            // 3. Draw Love Level Text
+            etx.fillStyle = energyLevel > 50 ? 'white' : '#f87171'; // White text when full, red text when low
+            etx.font = '24px Comfortaa'; 
+            etx.textAlign = 'center';
+            etx.textBaseline = 'middle';
+            etx.shadowColor = 'rgba(0, 0, 0, 0.4)';
+            etx.shadowBlur = 4;
+            
+            // Position the text centrally inside the heart
+            etx.fillText(`${Math.round(energyLevel)}%`, X, Y);
+            etx.shadowBlur = 0; // Reset shadow
+
+            // 4. Apply pulse effect to wrapper if fully charged
+            if (energyLevel >= 99) {
+                energyWrapper.classList.add('heart-pulse');
+            } else {
+                energyWrapper.classList.remove('heart-pulse');
+            }
+
+            // 5. Update Status Text
+            if (energyLevel >= 99) {
+                 energyStatusText.innerHTML = "Level: <strong>MAX LOVE</strong>! Your energy is absolutely overflowing! 🥹";
+            } else if (energyLevel > 50) {
+                 energyStatusText.innerHTML = `Level: <strong>${Math.round(energyLevel)}%</strong>. Feeling strong and deeply connected! 💕`;
+            } else {
+                 energyStatusText.innerHTML = `Level: <strong>${Math.round(energyLevel)}%</strong>. A little low, but never empty! Send a boost! 🥺`;
+            }
+        }
+
+        function depleteEnergy() {
+            // Decay until the minimum safe level
+            if (energyLevel > MIN_ENERGY_LEVEL) {
+                // Apply the calculated DECAY_RATE
+                energyLevel = Math.max(MIN_ENERGY_LEVEL, energyLevel - DECAY_RATE);
+            }
+            drawEnergyMeter();
+            energyAnimationInterval = requestAnimationFrame(depleteEnergy);
+        }
+
+        function startEnergyDepletion() {
+            cancelAnimationFrame(energyAnimationInterval);
+            depleteEnergy();
+        }
+
+        function rechargeEnergy() {
+            // Apply charge, but don't exceed 100%
+            energyLevel = Math.min(100, energyLevel + RECHARGE_AMOUNT);
+            // Confetti burst on recharge
+            triggerConfettiBurst();
+            // Immediately redraw to reflect the charge
+            drawEnergyMeter(); 
+            startEnergyDepletion();
+        }
+        
+        function triggerConfettiBurst() {
+            const container = document.getElementById('confetti-container');
+            const colors = ['#f472b6', '#a855f7', '#fce7f3', '#fef3c7', '#ff69b4', '#ff0000'];
+            for (let i = 0; i < 20; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                // Start position centered over the canvas
+                const rect = energyCanvas.getBoundingClientRect();
+                c.style.left = `${rect.left + rect.width / 2}px`;
+                c.style.top = `${rect.top + rect.height / 2}px`;
+                c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                c.style.width = `${Math.random() * 8 + 4}px`;
+                c.style.height = c.style.width;
+                c.style.animationName = 'fall';
+                c.style.animationDuration = `${Math.random() * 2 + 1}s`;
+                // CSS variables for fall trajectory (not strictly necessary but good practice)
+                c.style.setProperty('--x', `${(Math.random() - 0.5) * 500}px`);
+                c.style.setProperty('--y', `${(Math.random() - 0.5) * 500}px`);
+                container.appendChild(c);
+                setTimeout(() => container.removeChild(c), 3000);
+            }
+        }
+
+
+        function resizeEnergyCanvas() {
+            const containerWidth = energyCanvas.parentElement.clientWidth;
+            // Max width constraint ensures heart is visible and centered
+            const maxW = 300; 
+            energyCanvas.width = Math.min(containerWidth, maxW);
+            energyCanvas.height = Math.min(containerWidth, maxW) * 0.7; // Keep aspect ratio roughly 3:2
+            drawEnergyMeter();
+        }
+
+        // Global resize listener for both canvases
+        window.addEventListener('resize', () => {
+            resizeMonitorCanvas();
+            resizeEnergyCanvas();
+        });
+
+        // Event Listeners for Energy Meter
+        chargeButton.addEventListener('click', rechargeEnergy);
+    </script>
+</body>
+</html>
